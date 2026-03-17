@@ -1,5 +1,5 @@
 # hadolint global ignore=DL3008 # yes, ok, we should lock them...but not yet
-FROM debian:stable-slim@sha256:85dfcffff3c1e193877f143d05eaba8ae7f3f95cb0a32e0bc04a448077e1ac69 AS builder
+FROM debian:stable-slim@sha256:99fc6d2a0882fcbcdc452948d2d54eab91faafc7db037df82425edcdcf950e1f AS builder
 
 RUN apt-get update \
     && apt-get -y --no-install-recommends install \
@@ -29,7 +29,7 @@ RUN mise trust --yes /app/mise.toml && mise install --verbose
 # Drop installer caches before copying into runtime image.
 RUN rm -rf /mise/cache /root/.cache
 
-FROM debian:stable-slim@sha256:85dfcffff3c1e193877f143d05eaba8ae7f3f95cb0a32e0bc04a448077e1ac69
+FROM debian:stable-slim@sha256:99fc6d2a0882fcbcdc452948d2d54eab91faafc7db037df82425edcdcf950e1f
 
 RUN apt-get update \
     && apt-get -y --no-install-recommends install \
